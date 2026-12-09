@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "metricsmine": {
+      "type": "http",
+      "url": "https://app.metricsmine.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "metricsmine",
+  "version": "1.0.0",
+  "description": "On-page SEO analysis of any public URL: indexability, robots.txt, headers, head tags, content, links and structured data, as a report built for agents.",
+  "author": { "name": "metricsmine", "url": "https://www.metricsmine.com" },
+  "homepage": "https://www.metricsmine.com",
+  "keywords": ["seo", "on-page", "robots.txt", "indexability", "mcp"]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "metricsmine",
+  "version": "1.0.0",
+  "description": "On-page SEO analysis of any public URL, as a report built for agents.",
+  "author": { "name": "metricsmine", "url": "https://www.metricsmine.com" },
+  "homepage": "https://www.metricsmine.com",
+  "keywords": ["seo", "on-page", "robots.txt", "indexability", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "metricsmine",
+    "shortDescription": "On-page SEO analysis of any public URL",
+    "longDescription": "Fetches one public page and reports indexability, robots.txt, HTTP headers, head tags, content, links, images and structured data, with stable issue codes.",
+    "developerName": "metricsmine",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": ["Why isn't https://example.com/ indexed? Check it with metricsmine"],
+    "screenshots": []
+  }
+}
