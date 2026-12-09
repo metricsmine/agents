@@ -9,17 +9,43 @@ The page is fetched once, without JavaScript, and nothing else on the site is cr
 
 ## Claude Code
 
+Run the two commands **one at a time**: each is its own line, sent separately. Pasting both together fails.
+
+**From a terminal** (works everywhere, including when you use the desktop app or an IDE extension):
+
+```bash
+claude plugin marketplace add metricsmine/agents
+```
+
+```bash
+claude plugin install metricsmine@metricsmine
+```
+
+**Or inside a Claude Code session in the terminal**, as two separate messages:
+
 ```
 /plugin marketplace add metricsmine/agents
+```
+
+```
 /plugin install metricsmine@metricsmine
 ```
 
-Connector only: `claude mcp add --transport http metricsmine https://app.metricsmine.com/mcp`
+Then start a new session and check with `/mcp` that `metricsmine` is connected.
+
+The first command registers this repository as a plugin source; the second installs the plugin from it. `metricsmine@metricsmine` means plugin `metricsmine` from marketplace `metricsmine`.
+
+Connector only, without the skill: `claude mcp add --transport http metricsmine https://app.metricsmine.com/mcp`
 
 ## Codex
 
-```
+From a terminal, one command at a time:
+
+```bash
 codex plugin marketplace add metricsmine/agents
+```
+
+```bash
 codex plugin add metricsmine
 ```
 
@@ -37,6 +63,6 @@ Streamable HTTP, no authentication: `https://app.metricsmine.com/mcp`
 
 ## Privacy
 
-The server receives the URL you ask it to analyze and fetches that page. It stores no reports and asks for no personal data.
+The server receives the URL you ask it to analyze and fetches that page. It records the URL, the caller's IP address and client, the time and a summary of the outcome, to enforce the limit and prevent abuse. The report itself is not stored. Details: https://www.metricsmine.com/legal
 
 Report format and issue codes: https://www.metricsmine.com/llms.txt
