@@ -22,7 +22,7 @@ Then call `get_report` with that `id`. It waits a few seconds for the analysis a
 - `failed`: say so, with `error`; do not make up a report.
 - `expired`: reports are deleted after 30 days; analyze the page again.
 
-`cancel_analysis` with the `id` stops an analysis the user no longer wants. `report_url` is the same report as a page for people; offer it when the user wants to see or share it.
+`cancel_analysis` with the `id` stops an analysis the user no longer wants. For a whole site the user has verified in their account, `get_crawl` with its `host` gives the weekly crawl: issues by how many pages have them, and the pages nearest the home page first (page with `offset`). `report_url` is the same report as a page for people; offer it when the user wants to see or share it.
 
 If the tools are not available, the same endpoint answers plain JSON-RPC calls, first `analyze_page` and then `get_report` with the id it returned:
 
