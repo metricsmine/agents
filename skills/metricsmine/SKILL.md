@@ -47,6 +47,7 @@ Start with `summary` and `issues`, then go to the section that backs up each poi
 | `content` | Headings in document order, word count, text ratio, and whether the content depends on JavaScript. |
 | `links`, `images` | Counts, and the items when `detail` is `full`. |
 | `structured_data` | The JSON-LD and other structured data found, and whether it parses. |
+| `changes` | What changed since the page's snapshot of an earlier week, among what weighs in ranking: title, description, H1, canonical, indexability, robots, status, final URL, language, hreflang, structured data types, each with its before and after, and the share of the text that changed. Absent on a page's first week. When the user asks why a page moved in search, start here. |
 | `domain`, `linked_reports` | Next to `report`, not inside it: the health, health per kind of page, agent readiness (`agent_ready`) and files (robots.txt, sitemaps, llms.txt) of the page's host, and the stored report of each URL the page names (canonical, hreflang alternates, links). |
 | `issues` | Each finding: a stable `code` (such as `fetch.http_4xx`), a `severity` (`critical`, `warning`, `notice`), a `title`, a suggested `fix` and the `evidence`. |
 
