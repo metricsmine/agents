@@ -66,10 +66,17 @@ Then start a new session and check that it is there: type `/mcp` and look for `m
 The first command registers this repository as a plugin source; the second installs the plugin from it.
 `metricsmine@metricsmine` means plugin `metricsmine` from marketplace `metricsmine`.
 
-**Connector only, without the skill:**
+**Connector only, without the skill**, for every project on your computer (`--scope user`; without it, only the
+folder you run it in gets it):
 
 ```bash
-claude mcp add --transport http metricsmine https://app.metricsmine.com/mcp
+claude mcp add --scope user --transport http metricsmine https://app.metricsmine.com/mcp
+```
+
+In the Code tab of the desktop app you can also ask for it in plain words, and Claude runs that command for you:
+
+```
+Install the metricsmine MCP (HTTP, https://app.metricsmine.com/mcp) with user scope
 ```
 
 **For everyone who works on one repository**, commit a `.mcp.json` at its root; Claude Code asks each person to approve it once:
