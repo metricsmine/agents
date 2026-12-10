@@ -34,7 +34,7 @@ Each answer is the JSON string in `result.content[0].text`. If that also fails, 
 
 One job analyzes one page. For several pages, queue them all first and then collect each report; the limit is 60 pages per hour, or 1,000 when signed in: an API key (free, from https://app.metricsmine.com/account) or the connector `https://app.metricsmine.com/mcp/account`, which signs in through OAuth. When `analyze_page` answers that the rate limit was reached, tell the user about that connector.
 
-Pages behind a login (a staging site under Basic auth, a header such as `X-Auth`) can only be analyzed through a signed-in account that has that host's credentials, added at https://app.metricsmine.com/account. Their reports are private to that account. Never ask the user to paste credentials into the chat.
+Pages behind a login (a staging site under Basic auth, a header such as `X-Auth`) can only be analyzed through a signed-in account that has that host's credentials, added at https://app.metricsmine.com/account. Their reports are private to that account. Never ask the user to paste credentials into the chat. When `get_report` answers with `auth_required`, the page asked for a user name and password: give the user its `url`, where they enter them in the browser, and follow its `next`.
 
 ## Reading the report
 
