@@ -22,7 +22,7 @@ Then call `get_report` with that `id`. It waits a few seconds for the analysis a
 - `failed`: say so, with `error`; do not make up a report.
 - `expired`: reports are deleted after 30 days; analyze the page again.
 
-`cancel_analysis` with the `id` stops an analysis the user no longer wants. `list_sites` lists the sites the user has verified in their account. For one of them, `get_crawl` with its `host` gives the weekly crawl: issues by how many pages have them, and the pages nearest the home page first (page with `offset`). `report_url` is the same report as a page for people; offer it when the user wants to see or share it.
+`cancel_analysis` with the `id` stops an analysis the user no longer wants. `list_sites` lists the sites the user has verified in their account, with a summary of each one's newest crawl. For one of them (`host`): `get_site` gives the crawl's state, its pages by kind, depth and HTTP status, and its issues by how many pages have them; `search_pages` finds pages by URL text (`q`), `http_status`, `page_type`, `indexable`, `issue` code or `depth`, sorted by `depth`, `issues`, `slow` or `url` (page with `offset`); `get_site_stats` gives the pages analyzed per day (`days`, up to 90) with errors and kinds of page. `get_crawl` is the older single-call view of a crawl. `report_url` is the same report as a page for people; offer it when the user wants to see or share it.
 
 If the tools are not available, the same endpoint answers plain JSON-RPC calls, first `analyze_page` and then `get_report` with the id it returned:
 
