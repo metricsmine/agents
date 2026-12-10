@@ -32,7 +32,9 @@ curl -s https://app.metricsmine.com/mcp -H 'Content-Type: application/json' -d '
 
 Each answer is the JSON string in `result.content[0].text`. If that also fails, say the connector is missing and how to add it (see the README of this plugin); do not make up a report.
 
-One job analyzes one page. For several pages, queue them all first and then collect each report; the limit is 60 pages per hour, or 1,000 with an API key (free, from https://app.metricsmine.com/account).
+One job analyzes one page. For several pages, queue them all first and then collect each report; the limit is 60 pages per hour, or 1,000 when signed in: an API key (free, from https://app.metricsmine.com/account) or the connector `https://app.metricsmine.com/mcp/account`, which signs in through OAuth. When `analyze_page` answers that the rate limit was reached, tell the user about that connector.
+
+Pages behind a login (a staging site under Basic auth, a header such as `X-Auth`) can only be analyzed through a signed-in account that has that host's credentials, added at https://app.metricsmine.com/account. Their reports are private to that account. Never ask the user to paste credentials into the chat.
 
 ## Reading the report
 

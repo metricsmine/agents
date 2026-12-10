@@ -5,7 +5,7 @@ On-page SEO analysis of any public URL from Claude Code, Codex or any MCP client
 - a **connector**: the MCP server at `https://app.metricsmine.com/mcp`, with the tools `analyze_page` (queues a page and returns an id), `get_report` (returns its report) and `cancel_analysis`;
 - a **skill** that tells the agent when to use it and how to read the report.
 
-The page is fetched once, without JavaScript, and nothing else on the site is crawled. No account or API key needed: 60 pages per hour. A free key from https://app.metricsmine.com/account, sent as `Authorization: Bearer <key>`, raises it to 1,000.
+The page is fetched once, without JavaScript, and nothing else on the site is crawled. No account or API key needed: 60 pages per hour. Signing in raises it to 1,000: connect `https://app.metricsmine.com/mcp/account` instead (the client opens the sign-in), or send a free key from https://app.metricsmine.com/account as `Authorization: Bearer <key>`. A signed-in account can also analyze its own pages behind Basic auth or a header such as `X-Auth`, privately, once it adds their credentials on the account page.
 
 ## Which one do I need?
 
@@ -24,6 +24,7 @@ No terminal needed.
 2. Click **+ Add**, then **Add custom connector**.
 3. Paste the URL `https://app.metricsmine.com/mcp` and click **Continue**.
 4. Leave the name as `metricsmine`, set **Sign-in method** to **No sign-in**, and click **Add**.
+   For 1,000 pages an hour and your private sites, paste `https://app.metricsmine.com/mcp/account` instead, leave the sign-in method as it is, and sign in when Claude asks you to connect.
 5. In a chat, click **+** at the lower left, then **Connectors**, and turn `metricsmine` on.
 
 Then ask: *Analyze https://example.com/ with metricsmine.*
