@@ -47,7 +47,7 @@ Start with `summary` and `issues`, then go to the section that backs up each poi
 | `content` | Headings in document order, word count, text ratio, and whether the content depends on JavaScript. |
 | `links`, `images` | Counts, and the items when `detail` is `full`. |
 | `structured_data` | The JSON-LD and other structured data found, and whether it parses. |
-| `domain`, `linked_reports` | Next to `report`, not inside it: the health and files (robots.txt, sitemaps, llms.txt) of the page's host, and the stored report of each URL the page names (canonical, hreflang alternates, links). |
+| `domain`, `linked_reports` | Next to `report`, not inside it: the health, health per kind of page, agent readiness (`agent_ready`) and files (robots.txt, sitemaps, llms.txt) of the page's host, and the stored report of each URL the page names (canonical, hreflang alternates, links). |
 | `issues` | Each finding: a stable `code` (such as `fetch.http_4xx`), a `severity` (`critical`, `warning`, `notice`), a `title`, a suggested `fix` and the `evidence`. |
 
 The full list of issue codes and field definitions is at https://www.metricsmine.com/llms.txt; read it when a code or field is not self-explanatory.
