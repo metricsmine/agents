@@ -5,7 +5,7 @@ On-page SEO analysis of any public URL from Claude Code, Codex or any MCP client
 - a **connector**: the MCP server at `https://app.metricsmine.com/mcp`, with the tools `analyze_page` (queues a page and returns an id), `get_report` (returns its report) and `cancel_analysis`;
 - a **skill** that tells the agent when to use it and how to read the report.
 
-The page is fetched once, without JavaScript, and nothing else on the site is crawled. No account or API key. Limit: 60 pages per hour.
+The page is fetched once, without JavaScript, and nothing else on the site is crawled. No account or API key needed: 60 pages per hour. A free key from https://app.metricsmine.com/account, sent as `Authorization: Bearer <key>`, raises it to 1,000.
 
 ## Which one do I need?
 

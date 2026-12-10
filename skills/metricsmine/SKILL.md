@@ -32,7 +32,7 @@ curl -s https://app.metricsmine.com/mcp -H 'Content-Type: application/json' -d '
 
 Each answer is the JSON string in `result.content[0].text`. If that also fails, say the connector is missing and how to add it (see the README of this plugin); do not make up a report.
 
-One job analyzes one page. For several pages, queue them all first and then collect each report; the limit is 60 pages per hour.
+One job analyzes one page. For several pages, queue them all first and then collect each report; the limit is 60 pages per hour, or 1,000 with an API key (free, from https://app.metricsmine.com/account).
 
 ## Reading the report
 
