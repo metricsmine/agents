@@ -2,16 +2,43 @@
 
 On-page SEO analysis of any public URL from Claude Code, Codex or any MCP client. It bundles:
 
-- a **connector**: the MCP server at `https://app.metricsmine.com/mcp`, with one tool, `analyze_page`;
+- a **connector**: the MCP server at `https://app.metricsmine.com/mcp`, with the tools `analyze_page` (queues a page and returns an id), `get_report` (returns its report) and `cancel_analysis`;
 - a **skill** that tells the agent when to use it and how to read the report.
 
 The page is fetched once, without JavaScript, and nothing else on the site is crawled. No account or API key. Limit: 60 pages per hour.
 
-## Claude Code
+## Which one do I need?
+
+| You use | Install | What you get |
+|---|---|---|
+| Claude desktop app or claude.ai (chat) | [A custom connector](#claude-desktop-app-and-claudeai-chat), by clicking | The tools |
+| Claude Code: terminal, the Code tab of the desktop app, VS Code or JetBrains | [The plugin](#claude-code-terminal-desktop-code-tab-ide), two commands | The tools and the skill |
+| Codex | [The plugin](#codex) | The tools and the skill |
+| Anything else that speaks MCP | [The URL](#any-other-mcp-client) | The tools |
+
+## Claude desktop app and claude.ai (chat)
+
+No terminal needed.
+
+1. Open **Customize** in the sidebar, then **Connectors**.
+2. Click **+ Add**, then **Add custom connector**.
+3. Paste the URL `https://app.metricsmine.com/mcp` and click **Continue**.
+4. Leave the name as `metricsmine`, set **Sign-in method** to **No sign-in**, and click **Add**.
+5. In a chat, click **+** at the lower left, then **Connectors**, and turn `metricsmine` on.
+
+Then ask: *Analyze https://example.com/ with metricsmine.*
+
+On the Free plan you can have one custom connector. On Team and Enterprise an owner adds it once in
+**Organization settings > Connectors > Add > Custom > Web**; members then open **Customize > Connectors** and click **Connect**.
+
+## Claude Code (terminal, desktop Code tab, IDE)
+
+The terminal, the Code tab of the desktop app and the IDE extensions read the same settings, so you install once
+and it works in all of them.
 
 Run the two commands **one at a time**: each is its own line, sent separately. Pasting both together fails.
 
-**From a terminal** (works everywhere, including when you use the desktop app or an IDE extension):
+**From a terminal** (Terminal on macOS, PowerShell on Windows):
 
 ```bash
 claude plugin marketplace add metricsmine/agents
@@ -21,7 +48,7 @@ claude plugin marketplace add metricsmine/agents
 claude plugin install metricsmine@metricsmine
 ```
 
-**Or inside a Claude Code session in the terminal**, as two separate messages:
+**Or inside a Claude Code session**, in the terminal or in the Code tab of the desktop app, as two separate messages:
 
 ```
 /plugin marketplace add metricsmine/agents
@@ -31,11 +58,29 @@ claude plugin install metricsmine@metricsmine
 /plugin install metricsmine@metricsmine
 ```
 
-Then start a new session and check with `/mcp` that `metricsmine` is connected.
+Once the first command has run, the Code tab of the desktop app also lists the plugin: click **+** next to the
+prompt box, then **Add plugins**, and pick `metricsmine`.
 
-The first command registers this repository as a plugin source; the second installs the plugin from it. `metricsmine@metricsmine` means plugin `metricsmine` from marketplace `metricsmine`.
+Then start a new session and check that it is there: type `/mcp` and look for `metricsmine` as connected.
 
-Connector only, without the skill: `claude mcp add --transport http metricsmine https://app.metricsmine.com/mcp`
+The first command registers this repository as a plugin source; the second installs the plugin from it.
+`metricsmine@metricsmine` means plugin `metricsmine` from marketplace `metricsmine`.
+
+**Connector only, without the skill:**
+
+```bash
+claude mcp add --transport http metricsmine https://app.metricsmine.com/mcp
+```
+
+**For everyone who works on one repository**, commit a `.mcp.json` at its root; Claude Code asks each person to approve it once:
+
+```json
+{
+  "mcpServers": {
+    "metricsmine": { "type": "http", "url": "https://app.metricsmine.com/mcp" }
+  }
+}
+```
 
 ## Codex
 
@@ -63,6 +108,6 @@ Streamable HTTP, no authentication: `https://app.metricsmine.com/mcp`
 
 ## Privacy
 
-The server receives the URL you ask it to analyze and fetches that page. It records the URL, the caller's IP address and client, the time and a summary of the outcome, to enforce the limit and prevent abuse. The report itself is not stored. Details: https://www.metricsmine.com/legal
+The server receives the URL you ask it to analyze and fetches that page. It records the URL, the caller's IP address and client, the time and a summary of the outcome, to enforce the limit and prevent abuse. The report is stored for 30 days so that it can be collected by its id, and anyone who has the id, or asks for the newest report of that URL, can read it. Details: https://www.metricsmine.com/legal
 
 Report format and issue codes: https://www.metricsmine.com/llms.txt

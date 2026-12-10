@@ -9,21 +9,30 @@ metricsmine fetches one public URL and returns a structured JSON report of every
 
 ## Getting a report
 
-Call the `analyze_page` tool of the metricsmine connector:
+Analyses are asynchronous. Call the `analyze_page` tool of the metricsmine connector; it queues the page and returns an `id` at once:
 
 - `url` (required): absolute `http(s)` URL.
 - `device`: `desktop` (default) or `mobile`. Use `mobile` when the user asks about mobile, or to compare both.
 - `detail`: `compact` (default) or `full`. Compact leaves out the page text and the full link lists, which can be tens of thousands of tokens. Ask for `full` only when the question is about the links or the copy itself.
 
-If the tool is not available, the same endpoint answers a plain JSON-RPC call:
+Then call `get_report` with that `id`. It waits a few seconds for the analysis and answers with a `status`:
+
+- `done`: the report is in `report`.
+- `queued` or `running`: call `get_report` again. `queue_position` is the place in the queue (1 = next) and `steps` shows what the analysis is doing.
+- `failed`: say so, with `error`; do not make up a report.
+- `expired`: reports are deleted after 30 days; analyze the page again.
+
+`cancel_analysis` with the `id` stops an analysis the user no longer wants. `report_url` is the same report as a page for people; offer it when the user wants to see or share it.
+
+If the tools are not available, the same endpoint answers plain JSON-RPC calls, first `analyze_page` and then `get_report` with the id it returned:
 
 ```bash
 curl -s https://app.metricsmine.com/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"analyze_page","arguments":{"url":"https://example.com/"}}}'
 ```
 
-The report is the JSON string in `result.content[0].text`. If that also fails, say the connector is missing and how to add it (see the README of this plugin); do not make up a report.
+Each answer is the JSON string in `result.content[0].text`. If that also fails, say the connector is missing and how to add it (see the README of this plugin); do not make up a report.
 
-One call analyzes one page. For several pages, call it once per page; the limit is 60 pages per hour.
+One job analyzes one page. For several pages, queue them all first and then collect each report; the limit is 60 pages per hour.
 
 ## Reading the report
 
@@ -31,13 +40,14 @@ Start with `summary` and `issues`, then go to the section that backs up each poi
 
 | Section | What it answers |
 |---|---|
-| `fetch` | Status, redirect chain, response headers, size and timing. `fetch.error` set means the page could not be fetched: report that and stop. |
+| `fetch` | Status, redirect chain, response headers, size and timing. `fetch.error` set means the page could not be fetched: report that and stop. The issue `fetch.bot_challenge` means the site answered with a bot challenge instead of the page: `head`, `content`, `links` and `images` are null and `indexable` is null (unknown); say the page could not be seen, do not report on it. |
 | `robots_txt` | Whether the URL is allowed for Googlebot (`allowed`, with the matching `rule`), and per crawler in `agents` (Bingbot, GPTBot, ClaudeBot, PerplexityBot and others). |
 | `indexability` | The verdict (`indexable`) and the reasons behind it: status, robots.txt, meta robots, X-Robots-Tag, canonical. |
 | `head` | Title, meta description, canonical, hreflang, Open Graph and the rest of the head. |
 | `content` | Headings in document order, word count, text ratio, and whether the content depends on JavaScript. |
 | `links`, `images` | Counts, and the items when `detail` is `full`. |
 | `structured_data` | The JSON-LD and other structured data found, and whether it parses. |
+| `domain`, `linked_reports` | Next to `report`, not inside it: the health and files (robots.txt, sitemaps, llms.txt) of the page's host, and the stored report of each URL the page names (canonical, hreflang alternates, links). |
 | `issues` | Each finding: a stable `code` (such as `fetch.http_4xx`), a `severity` (`critical`, `warning`, `notice`), a `title`, a suggested `fix` and the `evidence`. |
 
 The full list of issue codes and field definitions is at https://www.metricsmine.com/llms.txt; read it when a code or field is not self-explanatory.
