@@ -3,7 +3,7 @@
   "name": "com.metricsmine/mcp",
   "title": "metricsmine",
   "description": "On-page SEO analysis of one URL as a structured JSON report for AI agents.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://www.metricsmine.com/",
   "repository": {"url": "https://github.com/metricsmine/agents", "source": "github"},
   "remotes": [{"type": "streamable-http", "url": "https://app.metricsmine.com/mcp"}]
