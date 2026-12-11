@@ -1,6 +1,6 @@
 ---
 name: metricsmine
-description: On-page SEO analysis of a live web page with metricsmine. Use this whenever the user wants to audit, check or debug a URL for SEO or AI-crawler visibility, even if they do not say "SEO" - for example "why isn't this page indexed", "is this page blocked by robots.txt", "can GPTBot or ClaudeBot read this page", "check the canonical / hreflang / meta tags / headings / structured data of this URL", "review this landing page before launch", or "compare these two pages". It fetches the page itself, so prefer it over guessing from the HTML source or from memory.
+description: On-page SEO analysis of a live web page with metricsmine. Use this whenever the user wants to audit, check or debug a URL for SEO or AI-crawler visibility, even if they do not say "SEO" - for example "why isn't this page indexed", "is this page blocked by robots.txt", "can GPTBot or ClaudeBot read this page", "check the canonical / hreflang / meta tags / headings / structured data of this URL", "review this landing page before launch", or "compare these two pages"; and, on the user's own sites, "what broke on my site", "how is my site's health", "which pages have this issue" or "watch these pages every day". It fetches the page itself, so prefer it over guessing from the HTML source or from memory.
 ---
 
 # metricsmine

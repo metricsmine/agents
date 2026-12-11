@@ -1,11 +1,14 @@
 {
   "name": "metricsmine",
-  "owner": { "name": "metricsmine", "url": "https://www.metricsmine.com" },
+  "owner": {
+    "name": "metricsmine",
+    "url": "https://www.metricsmine.com"
+  },
   "plugins": [
     {
       "name": "metricsmine",
       "source": "./",
-      "description": "On-page SEO analysis of any public URL, as a report built for agents."
+      "description": "On-page SEO analysis of any public URL, and monitoring of your own sites, as reports built for agents."
     }
   ]
 }
