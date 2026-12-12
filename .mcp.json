@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "metricsmine": {
+    "mcp": {
       "type": "http",
       "url": "https://app.metricsmine.com/mcp"
     }
