@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.metricsmine/mcp",
   "title": "metricsmine",
-  "description": "On-page SEO report of any URL for AI agents; crawls, daily checks and alerts on your own sites.",
+  "description": "On-page SEO report of any URL for AI agents; crawls, hourly checks and alerts on your own sites.",
   "version": "1.7.0",
   "websiteUrl": "https://www.metricsmine.com/",
   "repository": {"url": "https://github.com/metricsmine/agents", "source": "github"},
