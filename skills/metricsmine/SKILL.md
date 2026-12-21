@@ -40,15 +40,7 @@ Pages behind a login (a staging site under Basic auth, a header such as `X-Auth`
 
 ## Pages blocked to metricsmine
 
-`blocked` in `get_report` has `kind` (`bot_challenge`, `firewall_block`, `http_403`, `http_429`), `evidence` and `next_step`. Do not report on the page from that report. Instead:
-
-1. If `blocked` has no `upload_url`, the user is not signed in: tell them that the account connector `https://app.metricsmine.com/mcp/account` lets the page be sent from their browser, and stop.
-2. If you can drive a browser (Claude in Chrome or another browser tool), tell the user you are opening the page in their browser, open `url` in a new tab and wait until the page itself shows (a challenge usually passes by itself in a few seconds; if it asks for a CAPTCHA or a login, ask the user to do it, never do it yourself). Prefer a tab where the user is not signed in to the site: a signed-in page can carry their name, email or basket into the HTML.
-3. Run `blocked.script` in that tab, as it is. It fetches the page by its URL and posts its HTML to `upload_url`, so the HTML never passes through your context; one tab on the host serves every page of it. An answer `still_blocked` (422) means the HTML was a challenge page too: wait until the page shows and try again with a fresh `upload_url`. Its answer has the new report's `id`: call `get_report` with it. For a page that builds its content with JavaScript, post `document.documentElement.outerHTML` to `upload_url` instead.
-4. The upload URL works once, for 15 minutes. If it expired, call `get_report` on the original id again for a fresh one. If the site's Content-Security-Policy stops the upload (the script fails with a network error), call `analyze_page` with `url` and `html`: the page's HTML, which then does pass through your context.
-5. Without a browser, give the user `next_step`.
-
-The new report has `source: "browser"`: headers, timings and redirects are unknown (status assumed 200), so say nothing about them; robots.txt is still metricsmine's own reading. It is the user's alone and does not enter history, Health or alerts. `list_blocked_pages` (`host`, `days`) lists the user's pages blocked in the last days, each with its own `upload_url` and `script`, for going through a site.
+`blocked` in `get_report` has `kind` (`bot_challenge`, `firewall_block`, `http_403`, `http_429`), `evidence` and `next_step`. The site refused metricsmine's fetcher, so do not report on the page from that report and do not try to get around the block: tell the user the page could not be analyzed and why, and that the site's owner can allow metricsmine in their CDN or firewall (https://www.metricsmine.com/bot#allow).
 
 ## Reading the report
 
@@ -56,7 +48,7 @@ Start with `summary` and `issues`, then go to the section that backs up each poi
 
 | Section | What it answers |
 |---|---|
-| `fetch` | Status, redirect chain, response headers, size and timing. `fetch.error` set means the page could not be fetched: report that and stop. The issue `fetch.bot_challenge` means the site answered with a bot challenge instead of the page: `head`, `content`, `links` and `images` are null and `indexable` is null (unknown); say the page could not be seen, do not report on it, and follow `blocked` (above). |
+| `fetch` | Status, redirect chain, response headers, size and timing. `fetch.error` set means the page could not be fetched: report that and stop. The issue `fetch.bot_challenge` means the site answered with a bot challenge instead of the page: `head`, `content`, `links` and `images` are null and `indexable` is null (unknown); say the page could not be seen, do not report on it, and see `blocked` (above). |
 | `robots_txt` | Whether the URL is allowed for Googlebot (`allowed`, with the matching `rule`), and per crawler in `agents` (Bingbot, GPTBot, ClaudeBot, PerplexityBot and others). |
 | `indexability` | The verdict (`indexable`) and the reasons behind it: status, robots.txt, meta robots, X-Robots-Tag, canonical. |
 | `head` | Title, meta description, canonical, hreflang, Open Graph and the rest of the head. |
