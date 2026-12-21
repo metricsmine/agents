@@ -57,7 +57,7 @@ Start with `summary` and `issues`, then go to the section that backs up each poi
 | `structured_data` | The JSON-LD and other structured data found, and whether it parses. |
 | `changes` | What changed since the page's snapshot of an earlier week, among what weighs in ranking: title, description, H1, canonical, indexability, robots, status, final URL, language, hreflang, structured data types, each with its before and after, and the share of the text that changed. Absent on a page's first week. When the user asks why a page moved in search, start here. |
 | `domain`, `linked_reports` | Next to `report`, not inside it: the health, health per kind of page, agent readiness (`agent_ready`), the site checklist (`host_checks`: HTTPS redirect, www, real 404s, security.txt, favicon, privacy policy, CAA, SPF, DMARC and more, each `required`, `recommended` or `optional`, with its own score that does not change the health; checked at most once a day) and files (robots.txt, sitemaps, llms.txt) of the page's host, and the stored report of each URL the page names (canonical, hreflang alternates, links). |
-| `issues` | Each finding: a stable `code` (such as `fetch.http_4xx`), a `severity` (`critical`, `warning`, `notice`), a `title`, a suggested `fix` and the `evidence`. |
+| `issues` | Each finding: a stable `code` (such as `fetch.http_4xx`), a `severity` (`critical`, `warning`, `notice`), a `title`, a suggested `fix`, `docs` (the URL of the code's own page: what it means, why it matters, how it is detected and how to fix it) and the `evidence`. |
 
 The full list of issue codes and field definitions is at https://www.metricsmine.com/llms.txt; read it when a code or field is not self-explanatory.
 
@@ -67,7 +67,7 @@ The user asked a question about a page; answer that question first, in a sentenc
 
 - Order findings by severity, critical first. Leave notices out unless they are asked for or there is nothing else to say.
 - Quote the evidence from the report (the actual title, the `Disallow` rule and its line, the canonical target) so the user can verify it and find it in their code.
-- For each problem say what to change; the issue's `fix` is the starting point. When the page's source is in the workspace, find where the tag or header comes from and offer the fix there.
+- For each problem say what to change; the issue's `fix` is the starting point, and its `docs` page is the link to give the user for the full explanation. When the page's source is in the workspace, find where the tag or header comes from and offer the fix there.
 - Do not paste the raw JSON unless the user asks for it.
 - The report describes one fetch from one server at one moment, without running JavaScript. If `content.js_dependent` is true, say that a browser may see more than the report does.
 - When comparing pages or devices, show only what differs.
