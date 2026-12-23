@@ -3,7 +3,7 @@
   "name": "com.metricsmine/mcp",
   "title": "metricsmine",
   "description": "On-page SEO report of any URL for AI agents; crawls, hourly checks and alerts on your own sites.",
-  "version": "1.18.1",
+  "version": "1.19.0",
   "websiteUrl": "https://www.metricsmine.com/",
   "repository": {"url": "https://github.com/metricsmine/agents", "source": "github"},
   "remotes": [{"type": "streamable-http", "url": "https://app.metricsmine.com/mcp"}]
