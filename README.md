@@ -1,6 +1,6 @@
 # metricsmine for coding agents
 
-On-page SEO analysis of any public URL from Claude Code, Codex or any MCP client. It bundles:
+On-page SEO analysis of any public URL from Claude Code, Codex, GitHub Copilot, Gemini CLI or any MCP client. It bundles:
 
 - a **connector**: the MCP server at `https://app.metricsmine.com/mcp`, with the tools `analyze_page` (queues a page and returns an id), `get_report` (returns its report) and `cancel_analysis`, and with an account `list_blocked_pages` (pages a firewall stopped metricsmine from fetching, to send from a browser) and `send_links` (what the browser got for the pages those link to), the tools for its own sites (`list_sites`, `add_site`, `verify_site`, `remove_site`, `get_site`, `search_pages`, `get_site_page`, `next_pages`, `analyze_pages`, `get_site_stats`, `get_site_duplicates`, `get_site_history`, `get_search_performance`, `query_search_console`, `set_search_property`, `ignore_issues`, `set_important_pages`, `start_crawl`, `set_crawl_rate`, `get_first_look`, `list_alerts`, `set_alert_settings`, the white-label client report `set_report_branding`, `get_site_report` and `email_site_report`, and to share a site with other people `get_site_users`, `share_site` and `site_invitations`), and `get_page_history` for any URL's weekly snapshots;
 - a **skill** that tells the agent when to use it and how to read the report.
@@ -16,6 +16,8 @@ The page is fetched once, without JavaScript, and nothing else on the site is cr
 | Claude desktop app or claude.ai (chat) | [A custom connector](#claude-desktop-app-and-claudeai-chat), by clicking | The tools |
 | Claude Code: terminal, the Code tab of the desktop app, VS Code or JetBrains | [The plugin](#claude-code-terminal-desktop-code-tab-ide), two commands | The tools and the skill |
 | Codex | [The plugin](#codex) | The tools and the skill |
+| GitHub Copilot CLI | [The plugin](#github-copilot-cli) | The tools and the skill |
+| Gemini CLI | [The extension](#gemini-cli) | The tools and the skill |
 | Anything else that speaks MCP | [The URL](#any-other-mcp-client) | The tools |
 
 ## Claude desktop app and claude.ai (chat)
@@ -106,6 +108,26 @@ codex plugin add metricsmine
 
 Connector only: `codex mcp add metricsmine --url https://app.metricsmine.com/mcp`
 
+## GitHub Copilot CLI
+
+From a terminal, one command at a time:
+
+```bash
+copilot plugin marketplace add metricsmine/agents
+```
+
+```bash
+copilot plugin install metricsmine@metricsmine
+```
+
+Copilot in VS Code and the coding agent: https://www.metricsmine.com/ai-agents#copilot
+
+## Gemini CLI
+
+```bash
+gemini extensions install https://github.com/metricsmine/agents
+```
+
 ## Any other MCP client
 
 Streamable HTTP, no authentication: `https://app.metricsmine.com/mcp`
@@ -121,3 +143,7 @@ Streamable HTTP, no authentication: `https://app.metricsmine.com/mcp`
 The server receives the URL you ask it to analyze and fetches that page. It records the URL, the caller's IP address and client, the time and a summary of the outcome, to enforce the limit and prevent abuse. The report is stored for 30 days so that it can be collected by its id, and anyone who has the id, or asks for the newest report of that URL, can read it. Details: https://www.metricsmine.com/legal
 
 Report format and issue codes: https://www.metricsmine.com/llms.txt
+
+## License
+
+[MIT](LICENSE), for the files in this repository. The metricsmine service they connect to has its own terms: https://www.metricsmine.com/legal

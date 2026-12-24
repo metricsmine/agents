@@ -7,6 +7,8 @@
     "url": "https://www.metricsmine.com"
   },
   "homepage": "https://www.metricsmine.com",
+  "repository": "https://github.com/metricsmine/agents",
+  "license": "MIT",
   "keywords": [
     "seo",
     "on-page",

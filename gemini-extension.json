@@ -1,0 +1,11 @@
+{
+  "name": "metricsmine",
+  "version": "1.20.0",
+  "description": "On-page SEO analysis of any public URL, and monitoring of your own sites, as reports built for agents.",
+  "mcpServers": {
+    "metricsmine": {
+      "type": "http",
+      "url": "https://app.metricsmine.com/mcp"
+    }
+  }
+}
