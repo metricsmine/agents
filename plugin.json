@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "metricsmine",
-  "version": "1.20.0",
+  "version": "1.20.1",
   "description": "On-page SEO analysis of any public URL: indexability, robots.txt, headers, head tags, content, links and structured data, as a report built for agents. With an account, your own sites too.",
   "author": {
     "name": "metricsmine",
